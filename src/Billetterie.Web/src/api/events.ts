@@ -1,4 +1,5 @@
 import type { EventDetailsDto } from '../types/eventDetails'
+import type { EventSeatDto } from '../types/eventSeats'
 import type { EventListItemDto } from '../types/events'
 import { ApiError } from './ApiError'
 
@@ -39,4 +40,17 @@ export async function getEventDetails(eventId: string, signal?: AbortSignal): Pr
   }
 
   return (await response.json()) as EventDetailsDto
+}
+
+export async function getEventSeats(eventId: string, signal?: AbortSignal): Promise<EventSeatDto[]> {
+  const response = await fetch(`${apiBaseUrl}/events/${encodeURIComponent(eventId)}/seats`, {
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+
+  if (!response.ok) {
+    throw new ApiError(`Impossible de charger les sièges (HTTP ${response.status}).`, response.status)
+  }
+
+  return (await response.json()) as EventSeatDto[]
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../api/ApiError'
 import { getEventDetails } from '../api/events'
+import { EventSeatMap } from '../components/events/EventSeatMap'
 import { SiteHeader } from '../components/layout/SiteHeader'
 import { Icon } from '../components/ui/Icon'
 import type { EventDetailsDto } from '../types/eventDetails'
@@ -172,11 +173,13 @@ function EventDetailsContent({ eventId }: { eventId: string }) {
         </section>
       </div>
 
-        <section className="event-details__description" aria-labelledby="event-description-title">
-          <h2 id="event-description-title">À propos de l’événement</h2>
-          <p> <strong>Catégorie :</strong> {categoryLabels[event.category]}</p>
-          {description && <p>{description}</p>}
-        </section>
+      <section className="event-details__description" aria-labelledby="event-description-title">
+        <h2 id="event-description-title">À propos de l’événement</h2>
+        <p> <strong>Catégorie :</strong> {categoryLabels[event.category]}</p>
+        {description && <p>{description}</p>}
+      </section>
+
+      <EventSeatMap eventId={event.id} />
     </article>
   )
 }
