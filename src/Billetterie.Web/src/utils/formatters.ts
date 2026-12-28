@@ -46,16 +46,26 @@ export function getEventDateKey(startsAt: string): string {
   return year && month && day ? `${year}-${month}-${day}` : ''
 }
 
+function formatCurrencyAmount(amount: number, currency: string): string {
+  return new Intl.NumberFormat('fr-CA', {
+    style: 'currency',
+    currency,
+    currencyDisplay: 'code',
+  }).format(amount)
+}
+
 export function formatStartingPrice(amount: number | null, currency: string | null): string {
   if (amount === null || currency === null) {
     return 'Tarif à venir'
   }
 
-  const price = new Intl.NumberFormat('fr-CA', {
-    style: 'currency',
-    currency,
-    currencyDisplay: 'code',
-  }).format(amount)
+  return `À partir de ${formatCurrencyAmount(amount, currency)}`
+}
 
-  return `À partir de ${price}`
+export function formatSectionPrice(amount: number | null, currency: string | null): string {
+  if (amount === null || currency === null) {
+    return 'Tarif à venir'
+  }
+
+  return amount === 0 ? 'Gratuit' : formatCurrencyAmount(amount, currency)
 }

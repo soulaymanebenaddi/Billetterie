@@ -1,0 +1,113 @@
+.event-seat-map {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-lavender-border);
+}
+
+.event-seat-map > h2 {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-h2);
+}
+
+.event-seat-map > p,
+.event-seat-map__error > p {
+  color: var(--color-text-muted);
+}
+
+.event-seat-map__error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.event-seat-map__sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.event-seat-map__section {
+  min-width: 0;
+  padding: clamp(var(--space-3), 2vw, var(--space-6));
+  border: 1px solid var(--color-lavender-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface-muted);
+}
+
+.event-seat-map__section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+
+.event-seat-map__section-heading > h3 {
+  font-size: var(--font-size-h3);
+}
+
+.event-seat-map__section-heading > p {
+  color: var(--color-text-accent);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.event-seat-map__rows {
+  display: grid;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scrollbar-color: var(--color-lavender-border) var(--color-surface-muted);
+}
+
+.event-seat-map__rows:focus-visible {
+  outline-offset: var(--space-1);
+}
+
+.event-seat-map__row {
+  display: grid;
+  grid-template-columns: 5rem max-content;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.event-seat-map__row > h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.event-seat-map__seats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 2.25rem;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-seat-map__seat {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-small);
+  background-color: var(--color-lavender);
+  color: var(--color-text-accent);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.event-seat-map__seat > svg {
+  width: 1rem;
+  height: 1rem;
+}
